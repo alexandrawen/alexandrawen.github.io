@@ -376,7 +376,7 @@ div.headshot {
   font-size: 16px;
 }
 .row .when {
-  flex: 0 0 130px;
+  flex: 0 0 175px;              /* wide enough for "Aug 2019 – May 2024" */
   color: var(--text-muted);
 }
 .row .what { flex: 1 1 380px; }
