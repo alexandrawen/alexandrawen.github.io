@@ -6,7 +6,8 @@
        .card-body {            <- WHICH elements (here: anything with class="card-body")
          padding: 18px;        <- property: value;
        }
-   Lines between /* and */ are comments (like # in R). The browser ignores them.
+   Text inside a comment block like this one is ignored by the browser,
+   the way # works in R. A comment opens with slash-star and closes with star-slash.
    ===================================================================== */
 
 
@@ -188,7 +189,8 @@ div.headshot {
 /* ---------------------------------------------------------------------
    5. TOP BANNER (headline + summary)
    To use a photo instead of flat blue, put the file in images/ and
-   uncomment the background-image lines below (delete the /* and */).
+   uncomment the three background-image lines below: delete the slash-star
+   before them and the star-slash after them.
    --------------------------------------------------------------------- */
 .banner {
   background: var(--ocean);
