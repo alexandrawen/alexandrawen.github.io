@@ -385,12 +385,22 @@ div.headshot {
 /* ---------------------------------------------------------------------
    11. PUBLICATIONS
    --------------------------------------------------------------------- */
-.pubs p {
-  margin: 0 0 14px;
-  font-size: 15px;
+.pubs p:not(.label) {
+  margin: 0 0 16px;
+  font-size: 16.5px;
+  line-height: 1.55;
   color: #D8D2C6;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);   /* thin rule beside each paper */
 }
 .pubs .me { color: var(--text); font-weight: 600; }   /* your name in bold */
+.pubs a { color: var(--blue); text-decoration: none; }   /* journal links */
+.pubs a:hover { color: var(--text); }
+
+/* Smaller, quieter version of a section (used for Mentoring) */
+.compact h2 { font-size: 24px; }
+.compact .row { font-size: 14px; padding: 6px 0; }
+.compact .row .when { flex: 0 0 110px; }
 
 
 /* ---------------------------------------------------------------------
