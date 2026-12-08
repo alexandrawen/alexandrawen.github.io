@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!--
+  index.html : the WORDS and STRUCTURE of the website.
+  The look (colors, fonts, spacing) lives in styles.css.
+
+  Quick guide to HTML:
+    <p>Some text</p>          a paragraph. Tags come in pairs: <tag> opens, </tag> closes.
+    <a href="...">Link</a>    a link. href is where it goes.
+    <img src="...">           an image (no closing tag).
+    class="card"              a name that styles.css uses to style this element.
+    &amp;                     how to write the & character in HTML.
+  Text between <!- - and - -> (no spaces) is a comment, like # in R. Browsers ignore it.
+
+  To edit: change the words between tags. Save. Refresh the browser to see it.
+  Look for "EDIT" comments for the parts you will change most.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT: the title shown in the browser tab and in Google results -->
+  <title>Alexandra D. E. Wen, Ph.D. | Coral Reef Ecologist</title>
+  <meta name="description" content="Coral reef ecologist working on coral breeding, algal symbioses and thermal tolerance for reef restoration.">
+
+  <!-- Fonts from Google Fonts (Bodoni Moda for titles, Source Serif 4 for text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+  <!-- Connects this page to the design file -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<div class="page">
+
+  <!-- ============================================================
+       LEFT COLUMN (sidebar): like the left column of the CV
+       ============================================================ -->
+  <aside class="sidebar">
+
+    <div>
+      <!-- EDIT: placeholder circle. Once your photo is in images/ as headshot.jpg,
+           replace the next line with:
+           <img class="headshot" src="images/headshot.jpg" alt="Portrait of Alexandra Wen"> -->
+      <div class="headshot">[Headshot]</div>
+      <h1>Alexandra D. E. <em>Wen</em>, Ph.D.</h1>
+      <p class="subtitle">Coral reef ecologist</p>
+    </div>
+
+    <div class="contact-block">
+      <a href="mailto:alexandra.d.e.wen@gmail.com">alexandra.d.e.wen@gmail.com</a>
+      <!-- EDIT: replace each # with your real link, e.g. https://orcid.org/0000-... -->
+      <span>
+        <a href="files/AWen_CV.pdf">[CV]</a> ·
+        <a href="#">[Scholar]</a> ·
+        <a href="#">[ORCID]</a> ·
+        <a href="#">[LinkedIn]</a>
+      </span>
+    </div>
+
+    <!-- Menu: each link jumps to the section with the matching id further down -->
+    <nav>
+      <a href="#expertise">Expertise</a>
+      <a href="#sites">Field sites</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="sidebar-section first">
+      <h3>Education</h3>
+      <p><strong>University of Miami</strong>, Rosenstiel School<br>Ph.D., Marine Biology and Ecology, 2024</p>
+      <p><strong>Duke University</strong><br>B.S. Biology, 2019</p>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Lab</h3>
+      <p>DNA extraction · qPCR · PAM fluorometry · spectrometry · symbiont cultures · CTD</p>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Field</h3>
+      <p>AAUS diver, 600+ dives · spawning · outplanting · nurseries · reef surveys · species ID</p>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Data</h3>
+      <p>R · GIS · ImageJ · Geneious · CPCe</p>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Languages</h3>
+      <p>English · Spanish, limited working proficiency</p>
+    </div>
+
+  </aside>
+
+
+  <!-- ============================================================
+       RIGHT COLUMN (main content)
+       ============================================================ -->
+  <main class="main">
+
+    <!-- TOP BANNER -->
+    <section class="banner">
+      <p class="eyebrow">Coral reef ecologist · Ph.D., University of Miami</p>
+      <!-- EDIT: headline. <em> makes the italic part -->
+      <h2>Experimental coral biology <em>for reef restoration.</em></h2>
+      <p class="summary">
+        My work spans managed sexual reproduction, Symbiodiniaceae community ecology and thermal
+        tolerance in Caribbean corals. The experiments I design and run follow corals from spawning
+        and larval rearing through ex-situ heat-stress assays to multi-year outplant monitoring,
+        and the resulting datasets are analyzed in R.
+      </p>
+      <div class="buttons">
+        <a class="button solid" href="#contact">Contact</a>
+        <a class="button" href="files/AWen_CV.pdf">[Download CV]</a>
+      </div>
+    </section>
+
+    <div class="main-inner">
+
+      <!-- NUMBERS STRIP. The class (sage, blue, lavender) sets each number's color -->
+      <div class="numbers">
+        <div><p class="number sage">600+</p><p class="number-note">scientific dives as an AAUS diver since 2019</p></div>
+        <div><p class="number blue">Thousands</p><p class="number-note">of outplants deployed and monitored, Miami-Dade to the Dry Tortugas</p></div>
+        <div><p class="number lavender">12</p><p class="number-note">Caribbean coral species across more than a dozen experiments</p></div>
+        <div><p class="number sage">12+</p><p class="number-note">students, interns and staff trained and supervised</p></div>
+      </div>
+
+
+      <!-- EXPERTISE: six cards. To add a card, copy one whole <div class="card">...</div> block -->
+      <section class="section" id="expertise">
+        <p class="label">Expertise</p>
+        <h2>Skills</h2>
+        <div class="cards">
+
+          <div class="card">
+            <div class="card-strip strip-breeding">Breeding &amp; rearing</div>
+            <div class="card-body">
+              <h3>Managed sexual reproduction, from gamete collection to outplanting.</h3>
+              <p>Co-led Breeding and Rearing for NOAA Re5 · annual field and lab spawning of five species since 2020 · larval rearing with manipulations · recruit rearing in land-based facilities</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-strip strip-stress">Stress testing</div>
+            <div class="card-body">
+              <h3>Long-term ex-situ and short-term thermal assays.</h3>
+              <p>Long-term ex-situ thermal assays · short-term CBASS assays · imaging and diving PAM fluorometry · spectrometry · chemical stress experiments</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-strip strip-symbiont">Symbionts &amp; lab</div>
+            <div class="card-body">
+              <h3>Symbiont community and physiological analyses.</h3>
+              <p>DNA extraction and qPCR · algal symbiont cultures · probiotic applications to recruits · chlorophyll, protein and lipid assays · cell counts</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-strip strip-field">Field &amp; restoration</div>
+            <div class="card-body">
+              <h3>Outplanting, nursery operations and long-term monitoring.</h3>
+              <p>Outplanting and reciprocal transplants · nursery setup and upkeep · husbandry and fragmentation · reef surveys and species ID · broodstock export logistics</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-strip strip-data">Data &amp; analysis</div>
+            <div class="card-body">
+              <h3>Statistical analysis and reproducible workflows in R.</h3>
+              <p>Mixed and additive models, dose-response curves and R Markdown pipelines in R · GIS · ImageJ · Geneious · CPCe</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-strip strip-mentor">Mentoring &amp; teams</div>
+            <div class="card-body">
+              <h3>Training and supervision in the laboratory and field.</h3>
+              <p>Supervised 12+ students, interns and staff in husbandry, spawning, larval rearing, molecular methods and R · collaborations with partner aquaria and agencies</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- FIELD SITES: one <li> per place. Dot colors: blue, lavender, terra, sage -->
+      <section class="section" id="sites">
+        <p class="label">Field sites</p>
+        <ul class="sites">
+          <li><span class="dot terra"></span>Miami-Dade · Florida Keys · Dry Tortugas</li>
+          <li><span class="dot sage"></span>Honduras: Roatán, Tela Bay</li>
+          <li><span class="dot lavender"></span>Bermuda</li>
+          <li><span class="dot blue"></span>Hawaiʻi</li>
+          <li><span class="dot blue"></span>Guam</li>
+        </ul>
+        <p class="note">Five research expeditions to the Florida Keys and Dry Tortugas aboard Shedd Aquarium's R/V Coral Reef II. Coordinated a 10-day expedition to Honduras, which included the export of broodstock from three reef-building species.</p>
+      </section>
+
+
+      <!-- EXPERIENCE: one row per entry. Copy a whole <div class="row">...</div> to add one -->
+      <section class="section" id="experience">
+        <p class="label">Experience</p>
+        <div class="row"><span class="when">2024–2026</span><span class="what">Postdoctoral Associate with Dr. Andrew Baker, Coral Reef Futures Lab, University of Miami</span></div>
+        <div class="row"><span class="when">2019–2024</span><span class="what">Ph.D. researcher, Coral Reef Futures Lab, University of Miami</span></div>
+        <div class="row"><span class="when">2016–2018</span><span class="what">Research internships: Roatán Institute for Marine Sciences · University of Guam Marine Laboratory · Hawaiʻi Institute of Marine Biology</span></div>
+        <!-- EDIT: add 2025–2026 talks -->
+        <div class="row"><span class="when">Talks</span><span class="what">Reef Futures 2022, 2024 · 15th International Coral Reef Symposium 2022 · ReeFlorida 2023 · [Add 2025–2026 talks]</span></div>
+      </section>
+
+
+      <!-- PUBLICATIONS: newest first. <span class="me"> makes your name bold -->
+      <section class="section pubs" id="publications">
+        <p class="label">Publications</p>
+        <p>Karp RF, … <span class="me">Wen ADE</span>, … Baker AC (2025) Heat-tolerant algal symbionts may prevent extirpation of the threatened elkhorn coral, <em>Acropora palmata</em>, in Florida during intensifying marine heatwaves. <em>Coral Reefs</em></p>
+        <p>Yeager EA, <span class="me">Wen ADE</span>, Baker AC (2025) Diel patterns of symbiont expulsion in Caribbean reef corals are coral species-dependent and driven by symbiont load and photosynthetic performance. <em>Coral Reefs</em> 44:657–667</p>
+        <p>Cunning R, … <span class="me">Wen AD</span>, … Baker AC (2021) Census of heat tolerance among Florida's threatened staghorn corals finds resilient individuals throughout existing nursery populations. <em>Proc R Soc B</em> 288:20211613</p>
+        <p>Wall CB, Ricci CA, <span class="me">Wen AD</span>, … Putnam HM (2021) Shifting baselines: physiological legacies contribute to the response of reef corals to frequent heatwaves. <em>Funct Ecol</em> 35:1366–1378</p>
+        <p>[Add first-author manuscripts once submitted]</p>
+      </section>
+
+
+      <!-- CONTACT -->
+      <section class="section contact" id="contact">
+        <h2>Contact</h2>
+        <p>Seeking research positions in coral biology and reef restoration. Available for field travel.</p>
+        <a class="email" href="mailto:alexandra.d.e.wen@gmail.com">alexandra.d.e.wen@gmail.com</a>
+      </section>
+
+      <p class="footer-note">© 2026 Alexandra D. E. Wen</p>
+
+    </div>
+  </main>
+
+</div>
+</body>
+</html>

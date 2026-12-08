@@ -1,0 +1,411 @@
+/* =====================================================================
+   styles.css : how the website LOOKS (colors, fonts, spacing, layout)
+   index.html holds the words; this file holds the design.
+
+   How a CSS rule works:
+       .card-body {            <- WHICH elements (here: anything with class="card-body")
+         padding: 18px;        <- property: value;
+       }
+   Lines between /* and */ are comments (like # in R). The browser ignores them.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. COLORS AND FONTS
+   Change a color here and it changes everywhere on the site.
+   These work like variables in R: define once, reuse with var(--name).
+   --------------------------------------------------------------------- */
+:root {
+  /* Backgrounds */
+  --charcoal:      #1F2224;   /* main page background */
+  --navy:          #17283B;   /* sidebar */
+  --ocean:         #1C3550;   /* top banner */
+  --card:          #1B2735;   /* skill cards */
+  --map:           #16273A;   /* field-site panel */
+
+  /* Text */
+  --text:          #ECE6DA;   /* main text (warm off-white) */
+  --text-soft:     #C9C3B7;   /* secondary text */
+  --text-muted:    #9AA5A3;   /* dates, small notes */
+
+  /* Accents */
+  --blue:          #8DB4D9;   /* links, buttons, section labels */
+  --sage:          #A9BBA5;   /* sidebar labels, green pops */
+  --lavender:      #B9A8D6;   /* purple pops */
+
+  /* Skill-card header strips */
+  --strip-breeding: #24476B;  /* deep blue */
+  --strip-stress:   #B5654A;  /* terracotta */
+  --strip-symbiont: #6B5A8E;  /* violet */
+  --strip-field:    #56744F;  /* moss green */
+  --strip-data:     #4D78A3;  /* mid blue */
+  --strip-mentor:   #7A5C8C;  /* plum */
+
+  /* Lines */
+  --line:          #3A3F41;   /* hairlines on charcoal */
+  --line-navy:     #2B4259;   /* hairlines on navy */
+
+  /* Fonts (loaded from Google Fonts in index.html) */
+  --font-title:    'Bodoni Moda', 'Didot', Georgia, serif;          /* Didone headings */
+  --font-body:     'Source Serif 4', 'Cambria', Georgia, serif;     /* body text */
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASICS
+   --------------------------------------------------------------------- */
+* { box-sizing: border-box; }   /* makes widths include padding (saves headaches) */
+
+body {
+  margin: 0;
+  background: var(--charcoal);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+a { color: var(--blue); }
+a:hover { color: var(--text); }   /* color when the mouse is over a link */
+
+h1, h2 {
+  font-family: var(--font-title);
+  font-weight: 400;
+}
+
+/* Small letter-spaced capitals used as section labels ("EXPERTISE", "FIELD SITES") */
+.label {
+  margin: 0 0 12px;
+  font-size: 13px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. TWO-COLUMN LAYOUT (sidebar + main), like the CV
+   "flex" places the children side by side.
+   --------------------------------------------------------------------- */
+.page {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  flex: 0 0 320px;               /* fixed 320px wide */
+  background: var(--navy);
+  border-right: 1px solid var(--line-navy);
+  padding: 44px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;                     /* space between sidebar blocks */
+}
+
+.main {
+  flex: 1;                       /* takes all the remaining width */
+  min-width: 0;
+}
+
+.main-inner {
+  padding: 0 48px;
+  max-width: 1000px;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. SIDEBAR
+   --------------------------------------------------------------------- */
+.headshot {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;            /* 50% makes a circle */
+  object-fit: cover;             /* crops the photo to fill the circle */
+  border: 1px solid var(--blue);
+  background: #24405C;           /* shows while there is no photo yet */
+}
+/* The [Headshot] placeholder circle, used until a photo is added */
+div.headshot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.sidebar h1 {
+  margin: 20px 0 4px;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.contact-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--line-navy);
+  padding-top: 22px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.sidebar nav a { text-decoration: none; }
+
+.sidebar-section h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.sidebar-section p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #D8D2C6;
+}
+.sidebar-section.first {
+  border-top: 1px solid var(--line-navy);
+  padding-top: 22px;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. TOP BANNER (headline + summary)
+   To use a photo instead of flat blue, put the file in images/ and
+   uncomment the background-image lines below (delete the /* and */).
+   --------------------------------------------------------------------- */
+.banner {
+  background: var(--ocean);
+  padding: 120px 48px 56px;
+  /* background-image: linear-gradient(rgba(23,40,59,0.65), rgba(23,40,59,0.85)), url("images/field.jpg");
+  background-size: cover;
+  background-position: center; */
+}
+.banner .eyebrow {
+  margin: 0 0 14px;
+  font-size: 13px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.banner h2 {
+  margin: 0;
+  max-width: 820px;
+  font-size: 60px;
+  line-height: 1.08;
+}
+.banner .summary {
+  margin: 22px 0 0;
+  max-width: 680px;
+  font-size: 19px;
+  color: #D8D2C6;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+.button {
+  padding: 12px 26px;
+  border: 1px solid var(--blue);
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+.button.solid {
+  background: var(--blue);
+  color: #14202C;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. NUMBERS STRIP
+   --------------------------------------------------------------------- */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));  /* as many columns as fit */
+  gap: 28px;
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
+}
+.number {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 52px;
+  line-height: 1.1;
+}
+.number-note {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+/* Colors for each number */
+.sage     { color: var(--sage); }
+.blue     { color: var(--blue); }
+.lavender { color: var(--lavender); }
+
+
+/* ---------------------------------------------------------------------
+   7. SECTIONS
+   --------------------------------------------------------------------- */
+.section {
+  padding: 56px 0;
+  border-top: 1px solid var(--line);
+}
+.section:first-of-type { border-top: none; }
+.section h2 {
+  margin: 0 0 28px;
+  font-size: 44px;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. SKILL CARDS
+   --------------------------------------------------------------------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.card {
+  border: 1px solid var(--line-navy);
+  background: var(--card);
+  font-size: 15px;
+}
+.card-strip {
+  padding: 8px 18px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.card-body { padding: 18px; }
+.card-body h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.card-body p {
+  margin: 0;
+  color: var(--text-soft);
+}
+/* One class per strip color; use these in index.html */
+.strip-breeding { background: var(--strip-breeding); }
+.strip-stress   { background: var(--strip-stress); }
+.strip-symbiont { background: var(--strip-symbiont); }
+.strip-field    { background: var(--strip-field); }
+.strip-data     { background: var(--strip-data); }
+.strip-mentor   { background: var(--strip-mentor); }
+
+
+/* ---------------------------------------------------------------------
+   9. FIELD SITES
+   --------------------------------------------------------------------- */
+.sites {
+  list-style: none;              /* removes the default bullet points */
+  margin: 0;
+  padding: 24px;
+  background: var(--map);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px 28px;
+}
+.sites li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+.dot {
+  flex: 0 0 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--text);
+}
+.dot.blue     { background: #5A7FA6; }
+.dot.lavender { background: #9A86C2; }
+.dot.terra    { background: #B5654A; }
+.dot.sage     { background: var(--sage); }
+.note {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+
+
+/* ---------------------------------------------------------------------
+   10. EXPERIENCE ROWS (hairline list: date on the left, entry on the right)
+   --------------------------------------------------------------------- */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.row .when {
+  flex: 0 0 130px;
+  color: var(--text-muted);
+}
+.row .what { flex: 1 1 380px; }
+
+
+/* ---------------------------------------------------------------------
+   11. PUBLICATIONS
+   --------------------------------------------------------------------- */
+.pubs p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: #D8D2C6;
+}
+.pubs .me { color: var(--text); font-weight: 600; }   /* your name in bold */
+
+
+/* ---------------------------------------------------------------------
+   12. CONTACT / FOOTER
+   --------------------------------------------------------------------- */
+.contact h2 { font-size: 38px; margin-bottom: 8px; }
+.contact p  { margin: 0 0 12px; max-width: 640px; font-size: 17px; color: var(--text-soft); }
+.contact .email { font-size: 18px; }
+.footer-note {
+  padding: 24px 0 48px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+
+/* ---------------------------------------------------------------------
+   13. PHONES AND SMALL SCREENS
+   Everything inside this block only applies when the window is
+   narrower than 900px: the sidebar moves above the main column.
+   --------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .page        { flex-direction: column; }
+  .sidebar     { flex: none; border-right: none; border-bottom: 1px solid var(--line-navy); padding: 32px 24px; }
+  .main-inner  { padding: 0 24px; }
+  .banner      { padding: 56px 24px 40px; }
+  .banner h2   { font-size: 40px; }
+  .section h2  { font-size: 34px; }
+  .number      { font-size: 42px; }
+}
