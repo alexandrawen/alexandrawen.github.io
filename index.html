@@ -42,10 +42,8 @@
   <aside class="sidebar">
 
     <div>
-      <!-- EDIT: placeholder circle. Once your photo is in images/ as headshot.jpg,
-           replace the next line with:
-           <img class="headshot" src="images/headshot.jpg" alt="Portrait of Alexandra Wen"> -->
-      <div class="headshot">[Headshot]</div>
+      <!-- EDIT: your photo lives in images/headshot.jpg (square, 400 x 400) -->
+      <img class="headshot" src="images/headshot.jpg" alt="Portrait of Alexandra Wen">
       <h1>Alexandra D. E. <em>Wen</em>, Ph.D.</h1>
       <p class="subtitle">Coral reef ecologist</p>
     </div>
@@ -54,18 +52,21 @@
       <a href="mailto:alexandra.d.e.wen@gmail.com">alexandra.d.e.wen@gmail.com</a>
       <!-- EDIT: replace each # with your real link, e.g. https://orcid.org/0000-... -->
       <span>
-        <a href="files/AWen_CV.pdf">[CV]</a> ·
-        <a href="#">[Scholar]</a> ·
-        <a href="#">[ORCID]</a> ·
-        <a href="#">[LinkedIn]</a>
+        <a href="files/AWen_CV.pdf" target="_blank" rel="noopener">CV</a> ·
+        <a href="https://scholar.google.com/citations?user=mwDgHZkAAAAJ&amp;hl=en">Scholar</a> ·
+        <a href="https://orcid.org/0000-0002-4909-4736">ORCID</a> ·
+        <a href="https://www.linkedin.com/in/alexandra-wen/">LinkedIn</a>
       </span>
     </div>
 
     <!-- Menu: each link jumps to the section with the matching id further down -->
     <nav>
+      <a href="#interests">Interests</a>
+      <a href="#projects">Projects</a>
       <a href="#expertise">Expertise</a>
       <a href="#sites">Field sites</a>
       <a href="#experience">Experience</a>
+      <a href="#mentoring">Mentoring</a>
       <a href="#publications">Publications</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -117,7 +118,8 @@
       </p>
       <div class="buttons">
         <a class="button solid" href="#contact">Contact</a>
-        <a class="button" href="files/AWen_CV.pdf">[Download CV]</a>
+        <!-- target="_blank" opens the CV in a new tab instead of leaving the site -->
+        <a class="button" href="files/AWen_CV.pdf" target="_blank" rel="noopener">View CV</a>
       </div>
     </section>
 
@@ -128,8 +130,65 @@
         <div><p class="number sage">600+</p><p class="number-note">scientific dives as an AAUS diver since 2019</p></div>
         <div><p class="number blue">Thousands</p><p class="number-note">of outplants deployed and monitored, Miami-Dade to the Dry Tortugas</p></div>
         <div><p class="number lavender">12</p><p class="number-note">Caribbean coral species across more than a dozen experiments</p></div>
-        <div><p class="number sage">12+</p><p class="number-note">students, interns and staff trained and supervised</p></div>
+        <div><p class="number sage">8+</p><p class="number-note">student research projects supervised, including M.S. and M.P.S. theses</p></div>
       </div>
+
+
+      <!-- RESEARCH INTERESTS: what you want to work on next. One row per interest -->
+      <section class="section" id="interests">
+        <p class="label">Research interests</p>
+        <h2>Current questions</h2>
+        <div class="row"><span class="when">Mechanism</span><span class="what">How the identity of the algal symbiont changes a coral's heat tolerance at the cellular and energetic level</span></div>
+        <div class="row"><span class="when">Manipulation</span><span class="what">Experimental control of symbiont communities through bleaching, inoculation and heat-evolved strains, and how long the resulting communities persist</span></div>
+        <div class="row"><span class="when">Early life</span><span class="what">Symbiont uptake, rearing conditions and stress hardening in coral larvae and recruits</span></div>
+        <div class="row"><span class="when">Application</span><span class="what">Moving these approaches into restoration programs for Caribbean corals, including <em>Acropora</em></span></div>
+      </section>
+
+
+      <!-- PROJECTS: one card per project. Describe the question and approach, not the results -->
+      <section class="section" id="projects">
+        <p class="label">Projects</p>
+        <h2>Selected work</h2>
+        <div class="cards">
+
+          <div class="card">
+            <div class="card-strip strip-breeding">2024–2026 · NOAA Re5</div>
+            <img class="card-img" src="images/project-re5.jpg" alt="Brain coral releasing egg and sperm bundles during spawning">
+            <div class="card-body">
+              <h3>Breeding and rearing for restoration</h3>
+              <p>Co-lead of the Breeding and Rearing component. Scaled managed sexual reproduction in land-based facilities and designed rearing protocols that combine stress hardening with heat-tolerant symbiont pairings, from the laboratory through nurseries to outplanting.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-strip strip-field">Tela Bay, Honduras</div>
+            <img class="card-img" src="images/project-tela.jpg" alt="Elkhorn coral colony, Acropora palmata">
+            <div class="card-body">
+              <h3>Elkhorn coral and assisted gene flow</h3>
+              <p>Thermal tolerance and symbiont communities of <em>Acropora palmata</em> as a potential source for assisted gene flow. Coordinated the field expedition and broodstock export.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-strip strip-symbiont">Dissertation · 2019–2024</div>
+            <img class="card-img" src="images/project-dissertation.jpg" alt="Partially bleached coral branch with pale tips above pigmented tissue">
+            <div class="card-body">
+              <h3>Symbiont community shifts in Caribbean corals</h3>
+              <p>The causes, consequences and longevity of shifts in Symbiodiniaceae communities, tested through chemical bleaching, chronically stressful inshore nurseries and long-term thermal assays across several species.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-strip strip-stress">Early life stages</div>
+            <img class="card-img" src="images/project-recruits.jpg" alt="Young coral recruit on a settlement tile">
+            <div class="card-body">
+              <h3>Symbionts and heat tolerance in recruits</h3>
+              <p>How symbiont identity shapes heat tolerance in <em>Colpophyllia natans</em> and <em>Pseudodiploria strigosa</em> recruits, alongside trials of settlement temperature and probiotic bacteria.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
 
 
       <!-- EXPERTISE: six cards. To add a card, copy one whole <div class="card">...</div> block -->
@@ -182,7 +241,7 @@
             <div class="card-strip strip-mentor">Mentoring &amp; teams</div>
             <div class="card-body">
               <h3>Training and supervision in the laboratory and field.</h3>
-              <p>Supervised 12+ students, interns and staff in husbandry, spawning, larval rearing, molecular methods and R · collaborations with partner aquaria and agencies</p>
+              <p>Supervised 8+ student research projects, including M.S. and M.P.S. theses · trained students, interns and staff in husbandry, spawning, larval rearing, molecular methods and R · collaborations with partner aquaria and agencies</p>
             </div>
           </div>
 
@@ -211,7 +270,24 @@
         <div class="row"><span class="when">2019–2024</span><span class="what">Ph.D. researcher, Coral Reef Futures Lab, University of Miami</span></div>
         <div class="row"><span class="when">2016–2018</span><span class="what">Research internships: Roatán Institute for Marine Sciences · University of Guam Marine Laboratory · Hawaiʻi Institute of Marine Biology</span></div>
         <!-- EDIT: add 2025–2026 talks -->
-        <div class="row"><span class="when">Talks</span><span class="what">Reef Futures 2022, 2024 · 15th International Coral Reef Symposium 2022 · ReeFlorida 2023 · [Add 2025–2026 talks]</span></div>
+        <div class="row"><span class="when">Talks</span><span class="what">16th International Coral Reef Symposium, Auckland 2026, two talks · Reef Futures, Cancún 2024 · ReeFlorida Symposium, Miami 2023 · Reef Futures, Key Largo 2022 · 15th International Coral Reef Symposium, Bremen 2022 · Departmental seminars, Rosenstiel School 2021–2023</span></div>
+        <div class="row"><span class="when">Service</span><span class="what">Manuscript reviewer for international coral reef and marine science journals</span></div>
+      </section>
+
+
+      <!-- MENTORING: one row per supervised student project, newest first -->
+      <section class="section" id="mentoring">
+        <p class="label">Mentoring</p>
+        <h2>Supervised student projects</h2>
+        <div class="row"><span class="when">2022–2024</span><span class="what"><strong>S. Alaei</strong>, M.S. thesis. Probiotic bacteria and symbiont supplementation in coral recruits</span></div>
+        <div class="row"><span class="when">2022–2023</span><span class="what"><strong>N. Bean</strong>, Ph.D., Florida International University. Temperature priming of <em>Colpophyllia natans</em> larvae during settlement and epigenetic markers</span></div>
+        <div class="row"><span class="when">2022–2023</span><span class="what"><strong>F. Lepiz-Conejo</strong>, Ph.D.. Adaptive effects of temperature variability on coral juveniles in a chronic inshore environment</span></div>
+        <div class="row"><span class="when">2022</span><span class="what"><strong>R. Bremer</strong>, M.S.. Cold tolerance of <em>Acropora cervicornis</em> and implications for assisted migration in Florida</span></div>
+        <div class="row"><span class="when">2021–2022</span><span class="what"><strong>J. Ganim</strong>, M.S.. Resilience parameters of corals along an inshore–offshore gradient in Miami-Dade County</span></div>
+        <div class="row"><span class="when">2021</span><span class="what"><strong>R. Aslan</strong>, M.P.S. DCMU-induced bleaching as a stress-hardening strategy through symbiont shuffling</span></div>
+        <div class="row"><span class="when">2021</span><span class="what"><strong>C. Puma</strong>, M.P.S. Genotypic and symbiotic variability of corals in an inshore nursery</span></div>
+        <div class="row"><span class="when">2021</span><span class="what"><strong>B. Mendoza-Routt</strong>, M.S. Genotypic diversity and assisted migration of <em>Acropora cervicornis</em> for restoration</span></div>
+        <div class="row"><span class="when">[2023–2026]</span><span class="what">[Add later mentees, e.g. the 2023 SURGE undergraduate project and NOAA Re5 interns]</span></div>
       </section>
 
 
